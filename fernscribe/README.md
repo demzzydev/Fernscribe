@@ -1,3 +1,5 @@
+# Fernscribe
+
 ## Fernscribe MVP
 
 Transcription that nails diarization & editing. Next.js (App Router), Clerk, Prisma (Postgres), Vercel Blob, Stripe, AssemblyAI.
@@ -25,3 +27,19 @@ Transcription that nails diarization & editing. Next.js (App Router), Clerk, Pri
 - Clean-Read removes filler words client/server-side
 - Exports: SRT, VTT, DOCX, TXT (+ watermark link)
 - Shareable public link: `/t/[publicToken]`
+
+## Integrations
+
+- Slack slash command: set `SLACK_SIGNING_SECRET` and `SLACK_BOT_TOKEN`. Endpoint: `/api/integrations/slack/slash`.
+- Chrome MV3 extension scaffold in `extensions/chrome/`. Set base URL via `chrome.storage.sync` key `FERNSCRIBE_BASE_URL` (defaults to `https://app.fernscribe.com`).
+- Google Drive import endpoint: `POST /api/integrations/drive/import` with `{ fileId, accessToken }` from Drive Picker OAuth.
+
+## Development
+
+- Install deps and run:
+  - `npm install`
+  - `npm run dev`
+
+## Testing
+
+- Unit tests use Vitest: `npm run test`
