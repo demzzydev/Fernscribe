@@ -85,7 +85,9 @@ export async function uploadExternalFile({ filename, mimeType, content, channel,
     body: JSON.stringify({ filename, length: content.byteLength }),
   })
   const uploadUrl = getUrl.upload_url as string
-  await fetch(uploadUrl, { method: 'PUT', body: content, headers: { 'Content-Type': mimeType } })
+  const ab = content.buffer.slice(content.byteOffset, content.byteOffset + content.byteLength) as ArrayBuffer
+  const blob = new Blob([ab], { type: mimeType })
+  await fetch(uploadUrl, { method: 'PUT', body: blob, headers: { 'Content-Type': mimeType } })
   const complete = await slackFetch('/files.completeUploadExternal', {
     method: 'POST',
     body: JSON.stringify({

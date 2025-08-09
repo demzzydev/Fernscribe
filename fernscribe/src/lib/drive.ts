@@ -38,11 +38,11 @@ export async function downloadFromDriveToBlob({ fileId, accessToken }: { fileId:
     accessToken,
   )
   const arrayBuf = await contentRes.arrayBuffer()
-  const bytes = new Uint8Array(arrayBuf)
+  const buffer = Buffer.from(arrayBuf)
 
   const { put } = await import('@vercel/blob')
   const filename = meta.name || `${fileId}.bin`
-  const uploaded = await put(filename, bytes, {
+  const uploaded = await put(filename, buffer, {
     access: 'public',
     contentType: meta.mimeType || 'application/octet-stream',
   })
